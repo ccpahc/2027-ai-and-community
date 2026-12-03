@@ -7,6 +7,8 @@ exercises: 15
 ::::::::::::::::::::::::::::::::::::: questions
 
 - What does my research task need?
+- What kind of AI is appropriate for my research?
+- How do I estimate the amount of resources needed to use AI effectively?
 - [TODO (co-design): add a question]
 - [TODO (co-design): add a question]
 
@@ -25,15 +27,21 @@ exercises: 15
 ## Introduction
 
 <!-- TODO (co-design): a short introduction to the episode and why it matters to arts and humanities researchers -->
-
-
 ## What is AI infrastructure?
 
 <!-- TODO (co-design): a plain-language definition and the building blocks (models, tools, computing, storage and data services), from a laptop to national supercomputers; keep it brief -->
 
+AI infrastructure is everything that is required to apply the underlying AI techniques to your research data. It includes the hardware (servers, graphics processing units (GPU), hard drives) and the software (libraries, models, datasets) that the computers which implement AI techniques consist of. AI techniques can be used on your own laptop, workstation - the computer on your desk - or even on your phone. 
+
+Other times, AI infrastructure is shared with others. For example, organisations can provide access to an AI service which uses computers in a facility called a data centre. 
+
 ### Measuring computing: CPU hours and GPU hours
 
 <!-- TODO (co-design): explain CPU hours and GPU hours in plain words, e.g. 1 GPU used for 10 hours is 10 GPU hours, and why GPUs are used for many AI tasks -->
+
+We can measure the amount of computing resource in terms of the number of hours that a task takes to run. Because modern computers often consist of many CPUs, each of which can be assinged to a different task, we measure this amount in a quantity called "CPU hours". If 1 CPU is used for 10 hours, this amounts to 10 CPU hours. If 2 CPUs are used for 10 hours simultaneously, this amounts to 20 CPU hours.
+
+Sometimes CPUs do not suffice to quickly complete a task. A good example of this is the case of tasks requiring AI compute resource. These tasks are better suited to GPUs, a specialised form of processor that is commonly found in AI infrastructure. In similar way, GPU resource is meansure in a quantity called GPU hours. 
 
 ### Estimating the hours your task needs
 
