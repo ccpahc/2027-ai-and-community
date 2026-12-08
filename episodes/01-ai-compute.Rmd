@@ -8,7 +8,7 @@ exercises: 15
 
 - What does my research task need?
 - What kind of AI is appropriate for my research?
-- How do I estimate the amount of resources needed to use AI effectively?
+- How do I estimate the amount of resources needed to use AI effectively??
 - [TODO (co-design): add a question]
 - [TODO (co-design): add a question]
 
