@@ -33,33 +33,80 @@ exercises: 15
 
 AI infrastructure is everything that is required to apply the underlying AI techniques to your research data. It includes the hardware (servers, graphics processing units (GPU), hard drives) and the software (libraries, models, datasets) that the computers which implement AI techniques consist of. AI techniques can be used on your own laptop, workstation - the computer on your desk - or even on your phone. 
 
-Other times, AI infrastructure is shared with others. For example, organisations can provide access to an AI service which uses computers in a facility called a data centre. 
+Other times, AI infrastructure is shared with others. For example, organisations can provide access to an AI service which uses computers in a facility called a data centre.
+
+In order to understand what level of AI infrastructure your project needs, we need to be able to quantify the computing resources required.
 
 ### Measuring computing: CPU hours and GPU hours
 
 <!-- TODO (co-design): explain CPU hours and GPU hours in plain words, e.g. 1 GPU used for 10 hours is 10 GPU hours, and why GPUs are used for many AI tasks -->
 
-We can measure the amount of computing resource in terms of the number of hours that a task takes to run. Because modern computers often consist of many CPUs, each of which can be assinged to a different task, we measure this amount in a quantity called "CPU hours". If 1 CPU is used for 10 hours, this amounts to 10 CPU hours. If 2 CPUs are used for 10 hours simultaneously, this amounts to 20 CPU hours.
+We can measure the amount of computing resource in terms of the number of hours that a task takes to run. The central processing unit (CPU) is the main "brain" of a computer. Because modern computers often consist of many CPUs, each of which can be assigned to a different task, we measure this amount in a quantity called "CPU hours". If 1 CPU is used for 10 hours, this amounts to 10 CPU hours. If 2 CPUs are used for 10 hours simultaneously, this amounts to 20 CPU hours.
 
-Sometimes CPUs do not suffice to quickly complete a task. A good example of this is the case of tasks requiring AI compute resource. These tasks are better suited to GPUs, a specialised form of processor that is commonly found in AI infrastructure. In similar way, GPU resource is meansure in a quantity called GPU hours. 
+Sometimes CPUs simply do not suffice to quickly complete a task, and many AI computing tasks fall into this category. Such tasks are better suited to a graphics processing unit (GPU). GPUs are a specialised form of processor built to handle lots of parallel maths at once, and they form a core component of most AI infrastructure. Just like with a CPU, GPU resource is often measured in a quantity called "GPU hours".
+
+Why does this difference matter for AI? Most AI models—whether they are transcribing speech, recognising objects in photographs, or predicting the next word in a sentence—work by multiplying huge grids of numbers together. A CPU has a small number of powerful "cores" designed to tackle complex, step-by-step instructions one after another. By contrast, a GPU contains thousands of smaller, simpler cores built to do the same basic calculation across thousands of numbers simultaneously. Originally designed to render millions of pixels on a screen for video games, that ability to process vast amounts of repetitive maths in parallel makes GPUs dramatically faster for AI workloads.
+
+Transcribing handwriting on a single manuscript page might take just a few seconds, while scanning tens of thousands of digitised photographs for a specific object could run for hours or days. How can we quantify how long a research task is likely to take?
 
 ### Estimating the hours your task needs
 
 <!-- TODO (co-design): show how to estimate CPU or GPU hours, e.g. time a small test run on part of the data, then scale up to the full dataset; note that estimates are rough and worth checking with a specialist -->
 
+The simplest way to estimate computing time is to run a small pilot test first. Instead of feeding an entire collection into your workflow straight away, take a small, representative sample — such as 20 documents or 50 images — and time how long it takes to process on a single CPU or GPU. If you are working with code, most languages have a built in function to time a task exactly, but a stopwatch will work fine too.
+
+Once you have a timing for your sample, you can simply scale it up to your full dataset:
+
+1. **Find the average time per item:** Divide the total pilot time by the number of items in your sample.
+2. **Multiply by your full collection size:** Multiply that per-item time by the total number of items you need to process.
+3. **Convert to hours:** Divide the total seconds by 3,600 (or total minutes by 60) to get your estimated CPU or GPU hours.
+
+For example, if processing 25 digitised letters on 1 GPU takes **30 seconds**, your average is 1.2 seconds per letter. Scaling up to a collection of **6,000 letters** would take roughly $6,000 \times 1.2 = 7,200\text{ seconds}$, or **2 GPU hours**.
+
+This rough estimate provides a helpful indicator, but be aware that a scaled-up run may not run exactly as estimated, especially on a different machine. As a rule of thumb, it is best to add a 20-30% buffer.
+
 ## When a small local model is enough
 
 <!-- TODO (co-design): when a small model on a laptop or desktop can do the job, including the opportunity of working with smaller datasets -->
 
-## An arts and humanities example
+It is easy to assume that better AI results always require the largest model running on the most powerful hardware available. In practice, many arts and humanities tasks do not need a massive, general-purpose model hosted in a data centre. Compact models—designed to run directly on a standard laptop or office desktop—are often fast, accurate, and far easier to manage.
+
+A small local model is usually enough when your task fits a few common conditions:
+
+- **Your task is focused and well-defined:** Identifying named people and places in text, sorting documents into categories, or tagging sentiment requires far less computing power than open-ended creative writing or complex multi-step reasoning.
+- **Your dataset is modest in size:** Most humanities collections contain hundreds or a few thousand documents rather than millions. When a small model can process a page in a few seconds on your own machine, running locally is often faster than uploading files to an external service or waiting in a shared computing queue.
+- **Your data is sensitive or under copyright:** Archival letters, oral history interviews, and unpublished manuscripts often come with ethical or legal restrictions. Running a model locally means your data never leaves your computer or passes through a third-party server.
+- **You want predictable, reproducible results:** Because a local model stays fixed on your machine, you can repeat your workflow later and get the exact same behaviour.
+
+Even when you do eventually plan to scale up to a larger model or more powerful computing environment, starting with a small local model on a subset of your data is an ideal way to test your workflow before scaling up.
+
+## Example 1: text analysis
 
 <!-- TODO (co-design): add an arts and humanities example, e.g. a collection, archive or corpus -->
+
+Imagine I want to generate a network of people and places that appear in Charles Dickens' published works. I use an old laptop to test and refine the method. I use Anaconda to create a dickens environment, install GLiNER and its dependencies. An online large language model helps me write a simple Python script. The workflow utilises a small AI model that gets downloaded automatically.
+
+The first chapter of Bleak House (2,600 words) takes less than a minute, 31.01 CPU seconds with my quad-core machine. The results are interesting but far from perfect. I upgrade the model (from small to medium), submit the whole Bleak House text (356,000 words), and go off to make a cup of tea. This time I'm waiting for over 29 minutes, with my 4 CPU cores clocking up 1.8 CPU hours. The Bleak House txt file is around 2MB. If I wanted to run this on on 15 novels, it would take up all of my laptop's computing power for an entire working day.
+
+I move over to a more powerful Desktop PC in my university lab that has a GPU. I recreate the same Anaconda environment, and use an online LLM to tweak my python script to ensure it uses the available GPU rather than the CPU. The same run finishes in only 25 seconds - 70x faster. Upgrading the model again (from medium to large), produces higher quality results and it still finishes in less than a minute. The entire collection of Dickens novels could be analysed in well under 1 GPU hour. You can easily imagine that at this point, it is the expert, domain-specific input and collation of the data that is the bottleneck. For this sort of AI analysis, you would only really benefit from moving beyond a local machine if you wished to analyse many hundreds of Victorian novels in a short period of time.
+
+## Example 2: image analysis
+
+Imagine you are a cultural historian studying how attitudes toward dogs changed over time across 80,000 digitised paintings and prints from a national museum collection. High-resolution images take up much more storage than text. Even at 5 MB per image, the collection would amount to 400 GB of data.
+
+You could download and utilise a pre-trained object detector model, but these are trained mainly on modern photographs, so can miss less life-like depictions. To get reliable results you decide to fine-tune an existing AI model on 2,000 manually annotated artworks before running it across the full archive.
+
+You start with a pilot test on a PC with a GPU. Teaching the model to recognise dogs across different artistic styles requires passing your 2,000 training images through the network repeatedly. On 1 GPU, this training phase takes 1.5 hours (1.5 GPU hours). You test your newly trained model on a sample of 100 images. Because the software must load large files from storage, slice them into smaller overlapping tiles, and run the detector over each tile, the pilot takes 3 minutes. Scaling this up to the full collection of 80,000 images yields 40 GPU hours.
+
+You could run this over a weekend on a single machine, but any crash or tweak to your workflow would cause a significant delay. By moving the workload to a university High-Performance Computing (HPC) cluster and requesting 8 GPUs in parallel, the job would finish in less than a working day, without tying up a workstation.
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
 ## Challenge 1: Size up your task
 
 <!-- TODO (co-design): 15-minute exercise idea: participants describe one of their own research tasks, decide whether it could run on a laptop or needs more computing, and make a rough estimate of the CPU or GPU hours it would need -->
+
+The two above examples are easy to grasp, but real-world research is usually much more complicated. 
 
 :::::::::::::::::::::::: solution
 
