@@ -43,9 +43,13 @@ At the community workshop in Oxford on 12 November 2026, arts and humanities res
 
 You might already be familiar with commercial AI providers like OpenAI (who offer access to ChatGPT),  Anthropic (who offer access to Claude), and Microsoft (who offer access to Copilot). Your own institution or employer may also have a subscription to use some or all of these services.
 
-Apart from these well-known examples, there are many other providers of the compute infrastructure, tools, and models that are useful for AI research.
+Apart from these well-known examples, there are many other providers of the compute infrastructure, tools, and models that are useful for AI research. Each of these have their associated access routes. There are a number of projects working to map out the existing compute infrastructure, and as these projects develop we will post links to their results here.
+
+### National computing facilities
 
 In the UK, UKRI and the Department for Business, Innovation, Science and Trade, have jointly created the AI Research Resource (AIRR). AIRR is a supercomputer that is designed for AI research and innovation. AIRR is particularly welcoming for new users of AI. To access AIRR, you need to complete a project application describing the aims of your research and clearly identifying the need for AI. 
+
+### Local computing facilities
 
 Your own institution or employer may also have its own computing facilties. These facilities are sometimes called high-performance computing centres or supercomputers. Usually they are by research computing specialists working in a unit called "Research IT" or "Advanced Research Computing". 
  
@@ -53,9 +57,9 @@ These facilities may already be designed with AI use in mind or will soon be upg
 
 Since these facilities are usually owned and operated by the instititions, there is no single point of access and the access routes differ depending on your institutional policies. The CCP-AHC project has produced [a search engine of the existing institutional computing sites](https://www.ccpahc.ac.uk/resources/sites/#gsc.tab=0). It can be useful to check this resource to understand whether your institution has a resource and if they support any of the more commonly used AI hardware or software.
 
-There are also a number of international AI infrastructures that are available to UK-based researchers. These include the AI-capable EuroHPC systems, [AI4EOSC](https://ai4eosc.eu/), and the useGalaxy.eu federated compute infrastructure.
+### International computing facilities
 
-There are a number of projects working to map out the existing compute infrastructure, and as these projects develop we will post links to their results here.
+There are also a number of international AI infrastructures that are available to UK-based researchers. These include the AI-capable EuroHPC systems, [AI4EOSC](https://ai4eosc.eu/), and the useGalaxy.eu federated compute infrastructure.
 
 ## Who is eligible?
 
@@ -76,7 +80,6 @@ There also several data services serving arts and humanities researchers and inn
 These projects may be able to advise you about the most appropriate AI infrastructure for your research question. Data services will also be able to advise you about what policies apply to the use of their data, and whether your intended application of AI is permitted. 
 
 Some infrastructures offer helpdesks, run "office hours", or host drop-in community meetings, all of which allow new users to post questions and seek advice even before they have a clearly identified research need.
-
 
 ## Starting a conversation
 
